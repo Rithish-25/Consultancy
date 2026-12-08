@@ -36,7 +36,7 @@ app.use('/api/payments', require('./routes/payments'));
 // Dynamic XML sitemap endpoint (includes live products from MongoDB)
 app.get('/sitemap.xml', async (req, res) => {
     try {
-        const siteUrl = (process.env.SITE_URL || 'https://canonballfashions.com').replace(/\/$/, '');
+        const siteUrl = (process.env.SITE_URL || 'https://canonball-fashions.onrender.com').replace(/\/$/, '');
         const staticRoutes = [
             { path: '/', changefreq: 'weekly', priority: '1.0' },
             { path: '/collections', changefreq: 'daily', priority: '0.9' },

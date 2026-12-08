@@ -32,9 +32,9 @@ test('buildProductSchema omits aggregateRating when no reviews exist and include
     numReviews: 0,
     rating: 0,
   };
-  const schema1 = buildProductSchema(noReviewProduct, 'https://canonballfashions.com/collections/123');
+  const schema1 = buildProductSchema(noReviewProduct, 'https://canonball-fashions.onrender.com/collections/123');
   expect(schema1['@type']).toBe('Product');
-  expect(schema1.image).toEqual(['https://canonballfashions.com/images/shirt.webp']);
+  expect(schema1.image).toEqual(['https://canonball-fashions.onrender.com/images/shirt.webp']);
   expect(schema1.aggregateRating).toBeUndefined();
 
   const reviewedProduct = {
@@ -43,7 +43,7 @@ test('buildProductSchema omits aggregateRating when no reviews exist and include
     rating: 4.5,
     reviews: [{ name: 'Asha', rating: 5, comment: 'Great fit', createdAt: '2026-01-01T00:00:00Z' }],
   };
-  const schema2 = buildProductSchema(reviewedProduct, 'https://canonballfashions.com/collections/123');
+  const schema2 = buildProductSchema(reviewedProduct, 'https://canonball-fashions.onrender.com/collections/123');
   expect(schema2.aggregateRating.ratingValue).toBe('4.5');
   expect(schema2.aggregateRating.reviewCount).toBe(2);
   expect(schema2.review).toHaveLength(1);

@@ -2,7 +2,7 @@ import { resolveImageUrl } from '../utils/imageUtils';
 
 export const SITE_NAME = 'Canon Ball Fashions';
 export const SITE_URL = (
-  process.env.REACT_APP_SITE_URL || 'https://canonballfashions.com'
+  process.env.REACT_APP_SITE_URL || 'https://canonball-fashions.onrender.com'
 ).replace(/\/$/, '');
 
 export const DEFAULT_DESCRIPTION =
