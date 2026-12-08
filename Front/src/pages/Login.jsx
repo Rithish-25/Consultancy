@@ -4,6 +4,7 @@ import { Link, useNavigate, useLocation } from 'react-router-dom';
 import Navbar from '../components/Navbar';
 import Button from '../components/Button';
 import SuccessModal from '../components/SuccessModal';
+import SEO from '../components/SEO';
 import { sendOTPEmail } from '../config/emailjs';
 
 import API_URL from '../config/api';
@@ -129,6 +130,12 @@ const Login = () => {
 
     return (
         <>
+            <SEO
+                title="Log In | Canon Ball Fashions"
+                description="Log in to your Canon Ball Fashions account to manage your orders, favorites, and shopping cart."
+                canonicalPath="/login"
+                robots="noindex, follow"
+            />
             <Navbar />
             <SuccessModal
                 isOpen={showSuccess}
@@ -138,7 +145,7 @@ const Login = () => {
 
             <div className="auth-section" style={{
                 minHeight: '100vh',
-                background: 'linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.7)), url("https://images.unsplash.com/photo-1441986300917-64674bd600d8?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80")',
+                background: 'linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.7)), url("https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1600&q=80&fm=webp")',
                 backgroundSize: 'cover',
                 backgroundPosition: 'center',
                 display: 'flex',
@@ -162,13 +169,13 @@ const Login = () => {
                     }}
                 >
                     <div style={{ textAlign: 'center', marginBottom: '2.5rem' }}>
-                        <h2 className="auth-title" style={{
+                        <h1 className="auth-title" style={{
                             fontSize: '2rem',
                             marginBottom: '0.5rem',
                             color: 'var(--color-primary)'
                         }}>
                             {isOtpSent ? 'Verify OTP' : 'Login'}
-                        </h2>
+                        </h1>
                         <p className="auth-subtitle" style={{
                             color: 'var(--color-text-light)',
                             fontSize: '1rem'

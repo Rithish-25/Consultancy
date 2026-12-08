@@ -4,6 +4,7 @@ import { useNavigate, Link } from 'react-router-dom';
 import Navbar from '../components/Navbar';
 import Button from '../components/Button';
 import SuccessModal from '../components/SuccessModal';
+import SEO from '../components/SEO';
 import API_URL from '../config/api';
 
 const AdminLogin = () => {
@@ -59,6 +60,12 @@ const AdminLogin = () => {
 
     return (
         <>
+            <SEO
+                title="Admin Login | Canon Ball Fashions"
+                description="Admin login portal for Canon Ball Fashions."
+                canonicalPath="/admin/login"
+                robots="noindex, nofollow"
+            />
             <Navbar />
             <SuccessModal
                 isOpen={showSuccess}
@@ -68,7 +75,7 @@ const AdminLogin = () => {
 
             <div className="auth-section" style={{
                 minHeight: '100vh',
-                background: 'linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.8)), url("https://images.unsplash.com/photo-1441986300917-64674bd600d8?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80")',
+                background: 'linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.8)), url("https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1600&q=80&fm=webp")',
                 backgroundSize: 'cover',
                 backgroundPosition: 'center',
                 display: 'flex',
@@ -93,13 +100,13 @@ const AdminLogin = () => {
                     }}
                 >
                     <div style={{ textAlign: 'center', marginBottom: '2rem' }}>
-                        <h2 style={{
+                        <h1 style={{
                             fontSize: '2rem',
                             marginBottom: '0.5rem',
                             color: 'var(--color-primary)'
                         }}>
                             Admin Login
-                        </h2>
+                        </h1>
                         <p style={{ color: 'var(--color-text-light)' }}>
                             Restricted Access
                         </p>

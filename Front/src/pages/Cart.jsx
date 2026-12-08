@@ -19,7 +19,10 @@ import {
     Info
 } from 'lucide-react';
 import Navbar from '../components/Navbar';
+import Footer from '../components/Footer';
 import Button from '../components/Button';
+import SEO from '../components/SEO';
+import { resolveImageUrl } from '../utils/imageUtils';
 import { useCart } from '../context/CartContext';
 import API_URL from '../config/api';
 import SuccessModal from '../components/SuccessModal';
@@ -349,6 +352,12 @@ const Cart = () => {
 
     return (
         <>
+            <SEO
+                title="Shopping Cart | Canon Ball Fashions"
+                description="Review your selected apparel and proceed to checkout at Canon Ball Fashions."
+                canonicalPath="/cart"
+                robots="noindex, nofollow"
+            />
             <Navbar />
             <SuccessModal
                 isOpen={showSuccess}
@@ -391,8 +400,12 @@ const Cart = () => {
                                                     flexWrap: 'wrap'
                                                 }}>
                                                     <img
-                                                        src={item.image}
+                                                        src={resolveImageUrl(item.image)}
                                                         alt={item.name}
+                                                        width="80"
+                                                        height="100"
+                                                        loading="lazy"
+                                                        decoding="async"
                                                         style={{ width: '80px', height: '100px', objectFit: 'cover', borderRadius: '1rem' }}
                                                     />
                                                     <div style={{ flex: '1 1 min-content', minWidth: '150px' }}>
@@ -718,7 +731,7 @@ const Cart = () => {
                                             >
                                                 <div style={{ display: 'flex', alignItems: 'center', gap: '1.25rem' }}>
                                                     <div style={{ width: '48px', height: '48px', borderRadius: '1rem', background: 'rgba(15, 23, 42, 0.05)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                                                        <img src="/images/gpay.jpg" style={{ height: '24px', borderRadius: '4px' }} alt="GPay" />
+                                                        <img src="/images/gpay.webp" width="24" height="26" loading="lazy" decoding="async" style={{ height: '24px', width: 'auto', borderRadius: '4px' }} alt="Google Pay UPI" />
                                                     </div>
                                                     <div>
                                                         <div style={{ fontWeight: 700, fontSize: '1.1rem', color: '#0F172A' }}>GPay / UPI Scanner</div>

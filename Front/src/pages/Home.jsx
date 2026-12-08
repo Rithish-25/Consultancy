@@ -3,6 +3,9 @@ import { motion } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
 import Button from '../components/Button';
 import Navbar from '../components/Navbar';
+import Footer from '../components/Footer';
+import SEO from '../components/SEO';
+import { buildOrganizationSchema, buildWebSiteSchema } from '../config/seo';
 
 const Home = () => {
     const navigate = useNavigate();
@@ -16,31 +19,47 @@ const Home = () => {
             id: 1,
             title: "Premier Cotton",
             text: "Experience the unmatched softness and breathability of our hand-picked premier cotton.",
-            image: "/images/cotton.jpg"
+            image: "/images/cotton.webp",
+            alt: "Hand-picked premier breathable cotton apparel at Canon Ball Fashions",
+            width: 1200,
+            height: 1600,
         },
         {
             id: 2,
             title: "Luxurious Silk",
             text: "Indulge in the smooth, elegant texture of our finest silk collection.",
-            image: "/images/silk.jpg"
+            image: "/images/silk.webp",
+            alt: "Luxurious smooth silk garments at Canon Ball Fashions",
+            width: 1200,
+            height: 1600,
         },
         {
             id: 3,
             title: "Versatile Polymer",
             text: "Durable and stylish polymer fabrics designed for modern versatility and comfort.",
-            image: "/images/poly.jpg"
+            image: "/images/poly.webp",
+            alt: "Durable modern polymer fabric apparel at Canon Ball Fashions",
+            width: 1200,
+            height: 1800,
         }
     ];
 
     return (
         <>
+            <SEO
+                title="Canon Ball Fashions | Premium Cotton, Silk & Modern Apparel"
+                description="Discover Canon Ball Fashions — curated premium apparel crafted in premier cotton, luxurious silk, and versatile modern fabrics for men, women, and kids."
+                canonicalPath="/"
+                structuredData={[buildOrganizationSchema(), buildWebSiteSchema()]}
+            />
             <Navbar />
-            <div className="home-container">
+            <main className="home-container">
                 {/* Hero Section */}
                 <section className="hero-section" style={{
+                    position: 'relative',
                     minHeight: '100vh',
                     width: '100%',
-                    background: 'linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.5)), url("https://images.unsplash.com/photo-1441986300917-64674bd600d8?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80")',
+                    background: 'linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.5)), url("https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1600&q=80&fm=webp")',
                     backgroundSize: 'cover',
                     backgroundPosition: 'center',
                     display: 'flex',
@@ -51,7 +70,7 @@ const Home = () => {
                     padding: '2rem 0',
                     paddingTop: '6rem'
                 }}>
-                    <div className="container">
+                    <div className="container" style={{ position: 'relative', zIndex: 1 }}>
                         <motion.h1
                             className="hero-title"
                             initial={{ opacity: 0, y: 30 }}
@@ -111,14 +130,22 @@ const Home = () => {
                                         boxShadow: 'var(--shadow-lg)'
                                     }}
                                 >
-                                    <div style={{
-                                        height: '200px',
-                                        background: `url(${item.image})`,
-                                        backgroundSize: 'cover',
-                                        backgroundPosition: 'center',
-                                        borderRadius: '0.5rem',
-                                        marginBottom: '1.5rem'
-                                    }}></div>
+                                    <img
+                                        src={item.image}
+                                        alt={item.alt}
+                                        width={item.width}
+                                        height={item.height}
+                                        loading="lazy"
+                                        decoding="async"
+                                        style={{
+                                            width: '100%',
+                                            height: '200px',
+                                            objectFit: 'cover',
+                                            borderRadius: '0.5rem',
+                                            marginBottom: '1.5rem',
+                                            display: 'block'
+                                        }}
+                                    />
                                     <h3 style={{ fontSize: '1.5rem', marginBottom: '0.5rem' }}>{item.title}</h3>
                                     <p style={{ color: 'var(--color-text-light)' }}>{item.text}</p>
                                 </motion.div>
@@ -126,7 +153,8 @@ const Home = () => {
                         </div>
                     </div>
                 </section>
-            </div>
+            </main>
+            <Footer />
         </>
     );
 };

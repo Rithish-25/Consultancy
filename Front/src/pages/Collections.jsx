@@ -1,9 +1,13 @@
 import React, { useEffect, useState } from 'react';
-import { useNavigate, useSearchParams } from 'react-router-dom';
+import { useNavigate, useSearchParams, Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Star } from 'lucide-react';
 import Navbar from '../components/Navbar';
+import Footer from '../components/Footer';
 import Button from '../components/Button';
+import SEO from '../components/SEO';
+import { resolveImageUrl } from '../utils/imageUtils';
+import { SITE_NAME, SITE_URL, buildBreadcrumbSchema } from '../config/seo';
 import API_URL from '../config/api';
 
 const Collections = () => {
@@ -34,23 +38,20 @@ const Collections = () => {
         const fetchProducts = async () => {
             setCostumes([]);
             setFilteredCostumes([]);
-
-            if (selectedCategory) {
-                setLoading(true);
-                try {
-                    const res = await fetch(`${API_URL}/products?category=${selectedCategory}`);
-                    const data = await res.json();
-                    setCostumes(data);
-                    setFilteredCostumes(data);
-                } catch (err) {
-                    console.error('Error fetching products:', err);
-                } finally {
-                    setLoading(false);
-                }
-            } else {
-                // Reset if no category selected
-                setCostumes([]);
-                setFilteredCostumes([]);
+            setLoading(true);
+            try {
+                const endpoint = selectedCategory
+                    ? `${API_URL}/products?category=${encodeURIComponent(selectedCategory)}`
+                    : `${API_URL}/products`;
+                const res = await fetch(endpoint);
+                const data = await res.json();
+                const list = Array.isArray(data) ? data : [];
+                setCostumes(list);
+                setFilteredCostumes(list);
+            } catch (err) {
+                console.error('Error fetching products:', err);
+            } finally {
+                setLoading(false);
             }
         };
 
@@ -122,15 +123,53 @@ const Collections = () => {
         }
     };
 
+    const pageTitle = selectedCategory
+        ? `${selectedCategory}'s Collection | ${SITE_NAME}`
+        : `Apparel Collections | Men, Women & Kids | ${SITE_NAME}`;
+    const pageDescription = selectedCategory
+        ? `Shop ${selectedCategory}'s apparel at ${SITE_NAME}. Explore handcrafted cotton, silk, and contemporary fashion crafted for comfort and style.`
+        : `Browse all curated apparel collections for Men, Women, and Kids at ${SITE_NAME}. Premium cotton, silk, and modern outfits.`;
+    const canonicalPath = selectedCategory
+        ? `/collections?category=${encodeURIComponent(selectedCategory)}`
+        : '/collections';
+
+    const collectionSchema = [
+        {
+            '@context': 'https://schema.org',
+            '@type': 'CollectionPage',
+            name: selectedCategory ? `${selectedCategory}'s Collection` : 'Our Collections',
+            url: `${SITE_URL}${canonicalPath}`,
+            description: pageDescription,
+        },
+        buildBreadcrumbSchema(
+            selectedCategory
+                ? [
+                      { name: 'Home', path: '/' },
+                      { name: 'Collections', path: '/collections' },
+                      { name: `${selectedCategory}'s Collection`, path: canonicalPath },
+                  ]
+                : [
+                      { name: 'Home', path: '/' },
+                      { name: 'Collections', path: '/collections' },
+                  ]
+        ),
+    ];
+
     return (
         <>
+            <SEO
+                title={pageTitle}
+                description={pageDescription}
+                canonicalPath={canonicalPath}
+                structuredData={collectionSchema}
+            />
             <Navbar />
-            <div className="collections-container">
+            <main className="collections-container">
                 {/* Hero Section */}
                 <section className="collections-hero" style={{
                     minHeight: '50vh',
                     width: '100%',
-                    background: 'linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.6)), url("https://images.unsplash.com/photo-1441986300917-64674bd600d8?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80")',
+                    background: 'linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.6)), url("https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1600&q=80&fm=webp")',
                     backgroundSize: 'cover',
                     backgroundPosition: 'center',
                     display: 'flex',
@@ -187,14 +226,14 @@ const Collections = () => {
                                 fontFamily: "'Playfair Display', serif",
                                 color: 'var(--color-primary)'
                             }}>
-                                {selectedCategory ? `${selectedCategory}'s Collection` : 'Select a Category'}
+                                {selectedCategory ? `${selectedCategory}'s Collection` : 'All Collections'}
                             </h2>
                             <p style={{
                                 color: 'var(--color-text-light)',
                                 fontSize: '1.125rem',
                                 marginBottom: '2rem'
                             }}>
-                                {selectedCategory ? 'Handpicked selection of the finest apparel' : 'Please select a category to view our exclusive collection'}
+                                {selectedCategory ? 'Handpicked selection of the finest apparel' : 'Explore our complete curated apparel selection or filter by category'}
                             </p>
 
                             <div style={{ marginBottom: '2rem', display: 'flex', gap: '1rem', alignItems: 'center', justifyContent: 'center', flexWrap: 'wrap' }}>
@@ -257,9 +296,32 @@ const Collections = () => {
                                                         overflow: 'hidden'
                                                     }}
                                                 >
+                                                    <Link
+                                                        to="/collections"
+                                                        onClick={() => {
+                                                            setIsDropdownOpen(false);
+                                                        }}
+                                                        style={{
+                                                            padding: '0.75rem 1.5rem',
+                                                            cursor: 'pointer',
+                                                            borderRadius: '1rem',
+                                                            transition: 'all 0.2s',
+                                                            color: !selectedCategory ? 'white' : '#4a5568',
+                                                            backgroundColor: !selectedCategory ? 'var(--color-primary)' : 'transparent',
+                                                            fontWeight: !selectedCategory ? '600' : '500',
+                                                            display: 'flex',
+                                                            justifyContent: 'space-between',
+                                                            alignItems: 'center',
+                                                            textDecoration: 'none'
+                                                        }}
+                                                    >
+                                                        All Collections
+                                                        {!selectedCategory && <span>✓</span>}
+                                                    </Link>
                                                     {['Men', 'Women', 'Kids'].map((item) => (
-                                                        <div
+                                                        <Link
                                                             key={item}
+                                                            to={`/collections?category=${item}`}
                                                             onClick={() => {
                                                                 handleCategoryChange({ target: { value: item } });
                                                                 setIsDropdownOpen(false);
@@ -274,18 +336,19 @@ const Collections = () => {
                                                                 fontWeight: selectedCategory === item ? '600' : '500',
                                                                 display: 'flex',
                                                                 justifyContent: 'space-between',
-                                                                alignItems: 'center'
+                                                                alignItems: 'center',
+                                                                textDecoration: 'none'
                                                             }}
                                                             onMouseEnter={(e) => {
-                                                                if (selectedCategory !== item) e.target.style.backgroundColor = '#f7fafc';
+                                                                if (selectedCategory !== item) e.currentTarget.style.backgroundColor = '#f7fafc';
                                                             }}
                                                             onMouseLeave={(e) => {
-                                                                if (selectedCategory !== item) e.target.style.backgroundColor = 'transparent';
+                                                                if (selectedCategory !== item) e.currentTarget.style.backgroundColor = 'transparent';
                                                             }}
                                                         >
-                                                            {item}'s Collection
+                                                            {item}&apos;s Collection
                                                             {selectedCategory === item && <span>✓</span>}
-                                                        </div>
+                                                        </Link>
                                                     ))}
                                                 </motion.div>
                                             </>
@@ -293,11 +356,11 @@ const Collections = () => {
                                     </AnimatePresence>
                                 </div>
 
-                                {selectedCategory && (
-                                    <div style={{ position: 'relative', display: 'inline-block' }}>
-                                        <input
-                                            type="text"
-                                            placeholder="Search products..."
+                                <div style={{ position: 'relative', display: 'inline-block' }}>
+                                    <input
+                                        type="search"
+                                        aria-label="Search products"
+                                        placeholder="Search products..."
                                             value={searchTerm}
                                             onChange={handleSearch}
                                             style={{
@@ -317,7 +380,7 @@ const Collections = () => {
                                             onFocus={(e) => e.target.style.borderColor = '#a0aec0'}
                                             onBlur={(e) => e.target.style.borderColor = '#e2e8f0'}
                                         />
-                                        <div style={{
+                                        <div aria-hidden="true" style={{
                                             position: 'absolute',
                                             left: '1rem',
                                             top: '50%',
@@ -328,7 +391,6 @@ const Collections = () => {
                                             🔍
                                         </div>
                                     </div>
-                                )}
                             </div>
                         </motion.div>
 
@@ -341,13 +403,11 @@ const Collections = () => {
                         }}>
                             {loading ?
                                 <p style={{ textAlign: 'center', width: '100%', gridColumn: '1/-1' }}>Loading products...</p> :
-                                !selectedCategory ?
-                                    <p style={{ textAlign: 'center', width: '100%', gridColumn: '1/-1', opacity: 0 }}></p> :
-                                    filteredCostumes.length === 0 ?
-                                        <p style={{ textAlign: 'center', width: '100%', gridColumn: '1/-1' }}>
-                                            {searchTerm ? 'No products found matching your search.' : 'No products found in this category.'}
-                                        </p> :
-                                        filteredCostumes.map((costume, index) => (
+                                filteredCostumes.length === 0 ?
+                                    <p style={{ textAlign: 'center', width: '100%', gridColumn: '1/-1' }}>
+                                        {searchTerm ? 'No products found matching your search.' : 'No products found in this category.'}
+                                    </p> :
+                                    filteredCostumes.map((costume, index) => (
                                             <motion.div
                                                 key={costume._id}
                                                 initial={{ opacity: 0, y: 30 }}
@@ -374,8 +434,12 @@ const Collections = () => {
                                                     backgroundColor: '#e2e8f0'
                                                 }}>
                                                     <img
-                                                        src={costume.image}
-                                                        alt={costume.name}
+                                                        src={resolveImageUrl(costume.image)}
+                                                        alt={`${costume.name} - ${costume.category} apparel`}
+                                                        width="400"
+                                                        height="300"
+                                                        loading={index < 3 ? 'eager' : 'lazy'}
+                                                        decoding="async"
                                                         style={{
                                                             width: '100%',
                                                             height: '100%',
@@ -415,6 +479,8 @@ const Collections = () => {
                                                         {costume.category}
                                                     </div>
                                                     <button
+                                                        type="button"
+                                                        aria-label={favorites.includes(costume._id) ? `Remove ${costume.name} from favorites` : `Add ${costume.name} to favorites`}
                                                         onClick={(e) => {
                                                             e.stopPropagation();
                                                             toggleFavorite(costume._id);
@@ -464,7 +530,13 @@ const Collections = () => {
                                                         overflow: 'hidden',
                                                         minHeight: '2.8rem'
                                                     }}>
-                                                        {costume.name}
+                                                        <Link
+                                                            to={`/collections/${costume._id}`}
+                                                            onClick={(e) => e.stopPropagation()}
+                                                            style={{ color: 'inherit', textDecoration: 'none' }}
+                                                        >
+                                                            {costume.name}
+                                                        </Link>
                                                     </h3>
                                                     <div style={{ display: 'flex', alignItems: 'center', gap: '0.25rem', marginBottom: '0.5rem' }}>
                                                         <Star size={14} fill="#fbbf24" color="#fbbf24" />
@@ -591,6 +663,7 @@ const Collections = () => {
                             </p>
                             <Button
                                 variant="outline"
+                                onClick={() => navigate('/about')}
                                 style={{
                                     background: 'white',
                                     color: 'var(--color-primary)',
@@ -602,7 +675,8 @@ const Collections = () => {
                         </motion.div>
                     </div>
                 </section>
-            </div>
+            </main>
+            <Footer />
         </>
     );
 };

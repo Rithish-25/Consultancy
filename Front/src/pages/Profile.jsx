@@ -1,10 +1,14 @@
 import React, { useState, useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import Navbar from '../components/Navbar';
+import Footer from '../components/Footer';
+import SEO from '../components/SEO';
 import API_URL from '../config/api';
 import './Profile.css';
 
 const Profile = () => {
+    const navigate = useNavigate();
     const [profile, setProfile] = useState(null);
     const [orders, setOrders] = useState([]);
     const [loading, setLoading] = useState(true);
@@ -22,6 +26,14 @@ const Profile = () => {
 
                 // Fetch Profile
                 const profileRes = await fetch(`${API_URL}/auth/me`, { headers });
+                if (profileRes.status === 401) {
+                    localStorage.removeItem('token');
+                    localStorage.removeItem('userRole');
+                    localStorage.removeItem('userId');
+                    localStorage.removeItem('userEmail');
+                    navigate('/login', { replace: true });
+                    return;
+                }
                 if (!profileRes.ok) throw new Error('Failed to fetch profile');
                 const profileData = await profileRes.json();
                 setProfile(profileData);
@@ -41,7 +53,7 @@ const Profile = () => {
         };
 
         fetchData();
-    }, []);
+    }, [navigate]);
 
     const getStatusClass = (status) => {
         switch (status) {
@@ -55,6 +67,12 @@ const Profile = () => {
     if (loading) {
         return (
             <>
+                <SEO
+                    title="My Profile | Canon Ball Fashions"
+                    description="View your personal account details and order history at Canon Ball Fashions."
+                    canonicalPath="/profile"
+                    robots="noindex, nofollow"
+                />
                 <Navbar />
                 <div style={{ paddingTop: '100px', textAlign: 'center' }}>Loading...</div>
             </>
@@ -64,6 +82,12 @@ const Profile = () => {
     if (error) {
         return (
             <>
+                <SEO
+                    title="My Profile | Canon Ball Fashions"
+                    description="View your personal account details and order history at Canon Ball Fashions."
+                    canonicalPath="/profile"
+                    robots="noindex, nofollow"
+                />
                 <Navbar />
                 <div style={{ paddingTop: '100px', textAlign: 'center', color: 'red' }}>Error: {error}</div>
             </>
@@ -72,6 +96,12 @@ const Profile = () => {
 
     return (
         <>
+            <SEO
+                title="My Profile | Canon Ball Fashions"
+                description="View your personal account details and order history at Canon Ball Fashions."
+                canonicalPath="/profile"
+                robots="noindex, nofollow"
+            />
             <Navbar />
             <div className="profile-container">
                 <motion.div
@@ -143,6 +173,7 @@ const Profile = () => {
                     </div>
                 </motion.div>
             </div>
+            <Footer />
         </>
     );
 };

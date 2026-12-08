@@ -4,8 +4,12 @@ import { motion } from 'framer-motion';
 import { Star } from 'lucide-react';
 import { useCart } from '../context/CartContext';
 import Navbar from '../components/Navbar';
+import Footer from '../components/Footer';
 import Button from '../components/Button';
 import SizeChartModal from '../components/SizeChartModal';
+import SEO from '../components/SEO';
+import { resolveImageUrl } from '../utils/imageUtils';
+import { SITE_NAME, toAbsoluteUrl, buildProductSchema, buildBreadcrumbSchema } from '../config/seo';
 import API_URL from '../config/api';
 
 const ProductDetails = () => {
@@ -142,18 +146,46 @@ const ProductDetails = () => {
     if (!product) {
         return (
             <>
+                <SEO
+                    title={`Product Details | ${SITE_NAME}`}
+                    description="Loading premium apparel details at Canon Ball Fashions."
+                    canonicalPath={`/collections/${id}`}
+                />
                 <Navbar />
-                <div style={{ padding: '5rem 2rem', textAlign: 'center' }}>
+                <main style={{ padding: '5rem 2rem', textAlign: 'center', minHeight: '70vh' }}>
                     <p>Loading product details...</p>
-                </div>
+                </main>
+                <Footer />
             </>
         );
     }
 
+    const productCanonical = `/collections/${product._id || id}`;
+    const resolvedProductImage = resolveImageUrl(product.image);
+    const productSchemas = [
+        buildProductSchema(product, toAbsoluteUrl(productCanonical)),
+        buildBreadcrumbSchema([
+            { name: 'Home', path: '/' },
+            { name: 'Collections', path: '/collections' },
+            ...(product.category
+                ? [{ name: product.category, path: `/collections?category=${encodeURIComponent(product.category)}` }]
+                : []),
+            { name: product.name, path: productCanonical },
+        ]),
+    ].filter(Boolean);
+
     return (
         <>
+            <SEO
+                title={`${product.name} | ${product.category || 'Apparel'} | ${SITE_NAME}`}
+                description={product.description || `Buy ${product.name} from Canon Ball Fashions.`}
+                canonicalPath={productCanonical}
+                ogType="product"
+                ogImage={resolvedProductImage || undefined}
+                structuredData={productSchemas}
+            />
             <Navbar />
-            <div style={{ minHeight: '100vh', background: 'var(--color-background)' }}>
+            <main style={{ minHeight: '100vh', background: 'var(--color-background)' }}>
                 {/* Hero Section */}
                 <section className="product-details-hero" style={{
                     padding: '6rem 2rem 4rem',
@@ -248,6 +280,21 @@ const ProductDetails = () => {
                         >
                             {product.category}
                         </motion.p>
+                        <nav aria-label="Breadcrumb" style={{ marginTop: '1rem', fontSize: '0.9rem', color: 'rgba(255,255,255,0.85)' }}>
+                            <Link to="/" style={{ color: 'inherit', textDecoration: 'underline' }}>Home</Link>
+                            <span style={{ margin: '0 0.5rem' }}>/</span>
+                            <Link to="/collections" style={{ color: 'inherit', textDecoration: 'underline' }}>Collections</Link>
+                            {product.category && (
+                                <>
+                                    <span style={{ margin: '0 0.5rem' }}>/</span>
+                                    <Link to={`/collections?category=${encodeURIComponent(product.category)}`} style={{ color: 'inherit', textDecoration: 'underline' }}>
+                                        {product.category}
+                                    </Link>
+                                </>
+                            )}
+                            <span style={{ margin: '0 0.5rem' }}>/</span>
+                            <span aria-current="page">{product.name}</span>
+                        </nav>
                     </div>
                 </section>
 
@@ -287,8 +334,12 @@ const ProductDetails = () => {
                                     justifyContent: 'center'
                                 }}>
                                     <img
-                                        src={product.image}
-                                        alt={product.name}
+                                        src={resolvedProductImage}
+                                        alt={`${product.name} - ${product.category} apparel`}
+                                        width="800"
+                                        height="1000"
+                                        fetchPriority="high"
+                                        decoding="async"
                                         style={{
                                             width: '100%',
                                             height: '100%',
@@ -351,14 +402,14 @@ const ProductDetails = () => {
 
                                     {/* Description */}
                                     <div style={{ marginBottom: '2rem' }}>
-                                        <h3 style={{
+                                        <h2 style={{
                                             fontSize: '1.25rem',
                                             fontWeight: 600,
                                             marginBottom: '1rem',
                                             color: 'var(--color-primary)'
                                         }}>
                                             Description
-                                        </h3>
+                                        </h2>
                                         <p style={{
                                             color: 'var(--color-text)',
                                             lineHeight: '1.8',
@@ -380,14 +431,14 @@ const ProductDetails = () => {
 
                                     {/* Features */}
                                     <div style={{ marginBottom: '2rem' }}>
-                                        <h3 style={{
+                                        <h2 style={{
                                             fontSize: '1.25rem',
                                             fontWeight: 600,
                                             marginBottom: '1rem',
                                             color: 'var(--color-primary)'
                                         }}>
                                             Features
-                                        </h3>
+                                        </h2>
                                         <div style={{
                                             display: 'flex',
                                             flexWrap: 'wrap',
@@ -417,14 +468,14 @@ const ProductDetails = () => {
                                     {product.sizes && product.sizes.length > 0 && (
                                         <div style={{ marginBottom: '2rem' }}>
                                             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem' }}>
-                                                <h3 style={{
+                                                <h2 style={{
                                                     fontSize: '1.25rem',
                                                     fontWeight: 600,
                                                     color: 'var(--color-primary)',
                                                     margin: 0
                                                 }}>
                                                     Available Sizes
-                                                </h3>
+                                                </h2>
                                                     <button
                                                         onClick={() => setIsSizeChartOpen(true)}
                                                         style={{
@@ -478,14 +529,14 @@ const ProductDetails = () => {
                                     {/* Colors */}
                                     {product.colors && (
                                         <div style={{ marginBottom: '2rem' }}>
-                                            <h3 style={{
+                                            <h2 style={{
                                                 fontSize: '1.25rem',
                                                 fontWeight: 600,
                                                 marginBottom: '1rem',
                                                 color: 'var(--color-primary)'
                                             }}>
                                                 Available Colors
-                                            </h3>
+                                            </h2>
                                             <div style={{
                                                 display: 'flex',
                                                 flexWrap: 'wrap',
@@ -682,7 +733,8 @@ const ProductDetails = () => {
                     onClose={() => setIsSizeChartOpen(false)} 
                     category={product.category} 
                 />
-            </div>
+            </main>
+            <Footer />
         </>
     );
 };

@@ -20,6 +20,7 @@ import {
 } from 'lucide-react';
 import Navbar from '../components/Navbar';
 import Button from '../components/Button';
+import SEO from '../components/SEO';
 import API_URL from '../config/api';
 
 const AdminAddProduct = () => {
@@ -193,10 +194,10 @@ const AdminAddProduct = () => {
         setLoading(true);
         setMsg('');
 
-        // Image URL validation
-        const imgRegex = /^\\images\\.+\.(jpg|jpeg|png|webp|avif)$/i;
+        // Image URL validation (supports /images/ or \images\ and prefers WebP)
+        const imgRegex = /^(\\|\/)images(\\|\/).+\.(webp|avif|jpg|jpeg|png)$/i;
         if (!imgRegex.test(formData.image)) {
-            setMsg('Error: Image URL must be in format \\images\\sample.jpg');
+            setMsg('Error: Image URL must be in format /images/sample.webp or \\images\\sample.webp');
             setLoading(false);
             return;
         }
@@ -357,6 +358,12 @@ const AdminAddProduct = () => {
                     }
                 `}
             </style>
+            <SEO
+                title={isEditMode ? 'Edit Product | Admin | Canon Ball Fashions' : 'Add Product | Admin | Canon Ball Fashions'}
+                description="Admin product management for Canon Ball Fashions."
+                canonicalPath={isEditMode ? `/admin/edit-product/${id}` : '/admin/add-product'}
+                robots="noindex, nofollow"
+            />
             <Navbar />
             <div style={{
                 paddingTop: '6rem',
@@ -527,7 +534,7 @@ const AdminAddProduct = () => {
                                                 onChange={handleChange}
                                                 className="admin-input"
                                                 style={{ borderColor: errors.image ? '#ef4444' : undefined }}
-                                                placeholder="\images\sample.jpg"
+                                                placeholder="/images/sample.webp"
                                             />
                                             {errors.image && <p style={{ color: '#ef4444', fontSize: '0.75rem', marginTop: '0.4rem', marginLeft: '0.5rem' }}>{errors.image}</p>}
                                         </div>

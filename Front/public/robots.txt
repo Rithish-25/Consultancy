@@ -1,3 +1,11 @@
 # https://www.robotstxt.org/robotstxt.html
 User-agent: *
-Disallow:
+Allow: /
+Disallow: /admin
+Disallow: /cart
+Disallow: /favorites
+Disallow: /profile
+Disallow: /login
+Disallow: /signup
+
+Sitemap: https://canonballfashions.com/sitemap.xml

@@ -1,10 +1,15 @@
 import React, { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { useNavigate } from 'react-router-dom';
+import { motion } from 'framer-motion';
 import Navbar from '../components/Navbar';
+import Footer from '../components/Footer';
 import Button from '../components/Button';
+import SEO from '../components/SEO';
+import { resolveImageUrl } from '../utils/imageUtils';
 import API_URL from '../config/api';
 
 const Favorites = () => {
+    const navigate = useNavigate();
     const [favorites, setFavorites] = useState([]);
     const [favoriteProducts, setFavoriteProducts] = useState([]);
     const [loading, setLoading] = useState(false);
@@ -43,7 +48,7 @@ const Favorites = () => {
     };
 
     const handleProductClick = (productId) => {
-        window.location.href = `/collections/${productId}`;
+        navigate(`/collections/${productId}`);
     };
 
     const handleImageError = (e) => {
@@ -74,13 +79,19 @@ const Favorites = () => {
 
     return (
         <>
+            <SEO
+                title="My Favorites | Canon Ball Fashions"
+                description="View your saved favorite apparel items at Canon Ball Fashions."
+                canonicalPath="/favorites"
+                robots="noindex, nofollow"
+            />
             <Navbar />
-            <div className="favorites-container">
+            <main className="favorites-container">
                 {/* Hero Section */}
                 <section className="favorites-hero" style={{
                     minHeight: '40vh',
                     width: '100%',
-                    background: 'linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.6)), url("https://images.unsplash.com/photo-1441986300917-64674bd600d8?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80")',
+                    background: 'linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.6)), url("https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1600&q=80&fm=webp")',
                     backgroundSize: 'cover',
                     backgroundPosition: 'center',
                     display: 'flex',
@@ -152,7 +163,7 @@ const Favorites = () => {
                             {favoriteProducts.length === 0 && (
                                 <Button
                                     variant="primary"
-                                    onClick={() => window.location.href = '/collections'}
+                                    onClick={() => navigate('/collections')}
                                     style={{
                                         padding: '1rem 2rem',
                                         fontSize: '1.1rem'
@@ -223,8 +234,12 @@ const Favorites = () => {
                                             backgroundColor: '#e2e8f0'
                                         }}>
                                             <img
-                                                src={product.image}
-                                                alt={product.name}
+                                                src={resolveImageUrl(product.image)}
+                                                alt={`${product.name} - ${product.category} apparel`}
+                                                width="400"
+                                                height="300"
+                                                loading="lazy"
+                                                decoding="async"
                                                 style={{
                                                     width: '100%',
                                                     height: '100%',
@@ -264,6 +279,8 @@ const Favorites = () => {
                                                 {product.category}
                                             </div>
                                             <button
+                                                type="button"
+                                                aria-label={`Remove ${product.name} from favorites`}
                                                 onClick={(e) => {
                                                     e.stopPropagation();
                                                     toggleFavorite(product._id);
@@ -383,7 +400,8 @@ const Favorites = () => {
                         </div>
                     </div>
                 </section>
-            </div>
+            </main>
+            <Footer />
         </>
     );
 };

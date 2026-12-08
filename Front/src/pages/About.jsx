@@ -1,23 +1,49 @@
 import React, { useEffect } from 'react';
 import { motion } from 'framer-motion';
+import { useNavigate } from 'react-router-dom';
 import Navbar from '../components/Navbar';
+import Footer from '../components/Footer';
 import Button from '../components/Button';
+import SEO from '../components/SEO';
+import { SITE_NAME, SITE_URL, buildBreadcrumbSchema } from '../config/seo';
 
 const About = () => {
+    const navigate = useNavigate();
+
     useEffect(() => {
         // Scroll to top when About component mounts with smooth animation
         window.scrollTo({ top: 0, behavior: 'smooth' });
     }, []);
 
+    const aboutSchema = [
+        {
+            '@context': 'https://schema.org',
+            '@type': 'AboutPage',
+            name: `About ${SITE_NAME}`,
+            url: `${SITE_URL}/about`,
+            description: 'Learn about Canon Ball Fashions, our heritage of exceptional craftsmanship, mission, vision, and commitment to sustainable quality apparel.',
+        },
+        buildBreadcrumbSchema([
+            { name: 'Home', path: '/' },
+            { name: 'About', path: '/about' },
+        ]),
+    ];
+
     return (
         <>
+            <SEO
+                title="About Us | Canon Ball Fashions - Craftsmanship & Heritage"
+                description="Discover the story behind Canon Ball Fashions. Over a decade of crafting timeless elegance, quality fabrics, and modern apparel for men, women, and kids."
+                canonicalPath="/about"
+                structuredData={aboutSchema}
+            />
             <Navbar />
-            <div className="about-container">
+            <main className="about-container">
                 {/* Hero Section */}
                 <section className="about-hero" style={{
                     minHeight: '60vh',
                     width: '100%',
-                    background: 'linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.6)), url("https://images.unsplash.com/photo-1441986300917-64674bd600d8?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80")',
+                    background: 'linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.6)), url("https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1600&q=80&fm=webp")',
                     backgroundSize: 'cover',
                     backgroundPosition: 'center',
                     display: 'flex',
@@ -131,14 +157,14 @@ const About = () => {
                                 }}>
                                     🎯
                                 </div>
-                                <h3 style={{ 
+                                <h2 style={{ 
                                     fontSize: '1.75rem', 
                                     marginBottom: '1rem',
                                     fontFamily: "'Playfair Display', serif",
                                     color: 'var(--color-primary)'
                                 }}>
                                     Our Mission
-                                </h3>
+                                </h2>
                                 <p style={{ 
                                     fontSize: '1rem', 
                                     lineHeight: '1.7',
@@ -173,14 +199,14 @@ const About = () => {
                                 }}>
                                     👁️
                                 </div>
-                                <h3 style={{ 
+                                <h2 style={{ 
                                     fontSize: '1.75rem', 
                                     marginBottom: '1rem',
                                     fontFamily: "'Playfair Display', serif",
                                     color: 'var(--color-primary)'
                                 }}>
                                     Our Vision
-                                </h3>
+                                </h2>
                                 <p style={{ 
                                     fontSize: '1rem', 
                                     lineHeight: '1.7',
@@ -328,14 +354,15 @@ const About = () => {
                                     color: 'var(--color-primary)',
                                     border: '2px solid white'
                                 }}
-                                onClick={() => window.location.href = '/'}
+                                onClick={() => navigate('/collections')}
                             >
                                 Explore Collection
                             </Button>
                         </motion.div>
                     </div>
                 </section>
-            </div>
+            </main>
+            <Footer />
         </>
     );
 };

@@ -18,6 +18,7 @@ import {
     MapPin
 } from 'lucide-react';
 import Navbar from '../components/Navbar';
+import SEO from '../components/SEO';
 import API_URL from '../config/api';
 
 const AdminOrders = () => {
@@ -115,6 +116,12 @@ const AdminOrders = () => {
 
     return (
         <>
+            <SEO
+                title="Admin Orders | Canon Ball Fashions"
+                description="Manage customer orders in the Canon Ball Fashions admin dashboard."
+                canonicalPath="/admin/orders"
+                robots="noindex, nofollow"
+            />
             <style>
                 {`
                     .glass-card {

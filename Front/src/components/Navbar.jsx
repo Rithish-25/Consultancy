@@ -125,29 +125,31 @@ const Navbar = () => {
     if (isAuthPage) return null;
 
     return (
-        <nav className={isScrolled ? 'navbar-scrolled' : 'navbar-transparent'} style={navbarStyles}>
+        <nav aria-label="Main navigation" className={isScrolled ? 'navbar-scrolled' : 'navbar-transparent'} style={navbarStyles}>
             <div className="container" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                <Link to="/">
+                <Link to="/" aria-label="Canon Ball Fashions Home">
                     <motion.div
                         initial={{ opacity: 0, x: -20 }}
                         animate={{ opacity: 1, x: 0 }}
                         className="logo"
                     >
-                        <h2 className="navbar-logo-text" style={{
+                        <span className="navbar-logo-text" style={{
+                            display: 'block',
                             fontFamily: "'Playfair Display', serif",
                             fontSize: '1.5rem',
                             fontWeight: 700,
+                            lineHeight: 1.2,
                             color: shouldUseWhiteText ? 'var(--color-white)' : 'var(--color-primary)'
                         }}>
                             Canon Ball Fashions
-                        </h2>
+                        </span>
                     </motion.div>
                 </Link>
 
                 {/* Desktop Menu */}
                 <div className="desktop-menu" style={{ display: 'flex', alignItems: 'center', gap: '2rem' }}>
 
-                    {!isAuthPage && (isLoggedIn ? (
+                    {!isAuthPage && (
                         <>
                             <Link
                                 to="/"
@@ -172,6 +174,11 @@ const Navbar = () => {
                             >
                                 About
                             </Link>
+                        </>
+                    )}
+
+                    {!isAuthPage && (isLoggedIn ? (
+                        <>
                             {isAdmin && (
                                 <>
                                     <Link to="/admin/add-product" style={linkStyle}>
@@ -205,8 +212,8 @@ const Navbar = () => {
                             )}
                             {!isAdmin && (
                                 <>
-                                    <Link to="/favorites" style={{ ...linkStyle, display: 'flex', alignItems: 'center', position: 'relative' }}>
-                                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                                    <Link to="/favorites" aria-label="Favorites" title="Favorites" style={{ ...linkStyle, display: 'flex', alignItems: 'center', position: 'relative' }}>
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                                             <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
                                         </svg>
                                         {favoritesCount > 0 && (
@@ -229,8 +236,8 @@ const Navbar = () => {
                                             </span>
                                         )}
                                     </Link>
-                                    <Link to="/cart" style={{ ...linkStyle, display: 'flex', alignItems: 'center', position: 'relative' }}>
-                                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                                    <Link to="/cart" aria-label="Shopping Cart" title="Shopping Cart" style={{ ...linkStyle, display: 'flex', alignItems: 'center', position: 'relative' }}>
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                                             <circle cx="9" cy="21" r="1"></circle>
                                             <circle cx="20" cy="21" r="1"></circle>
                                             <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
@@ -255,15 +262,15 @@ const Navbar = () => {
                                             </span>
                                         )}
                                     </Link>
-                                    <Link to="/profile" style={{ ...linkStyle, display: 'flex', alignItems: 'center', marginLeft: '0.5rem' }} title="My Profile">
-                                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                                    <Link to="/profile" aria-label="My Profile" style={{ ...linkStyle, display: 'flex', alignItems: 'center', marginLeft: '0.5rem' }} title="My Profile">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                                             <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
                                             <circle cx="12" cy="7" r="4"></circle>
                                         </svg>
                                     </Link>
                                 </>
                             )}
-                            <span onClick={handleLogout} style={linkStyle}>Logout</span>
+                            <button type="button" onClick={handleLogout} style={linkStyle}>Logout</button>
                         </>
                     ) : (
                         <>
@@ -288,8 +295,8 @@ const Navbar = () => {
                         gap: '0.375rem',
                         alignItems: 'center',
                         justifyContent: 'center',
-                        width: '2rem',
-                        height: '2rem'
+                        width: '44px',
+                        height: '44px'
                     }}
                     aria-label="Toggle menu"
                 >
@@ -358,7 +365,7 @@ const Navbar = () => {
                             right: 0,
                             width: '280px',
                             height: '100vh',
-                            background: 'linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.8)), url("https://images.unsplash.com/photo-1441986300917-64674bd600d8?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80")',
+                            background: 'linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.8)), url("https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1200&q=80&fm=webp")',
                             backgroundSize: 'cover',
                             backgroundPosition: 'center',
                             backgroundRepeat: 'no-repeat',
@@ -374,14 +381,14 @@ const Navbar = () => {
                     >
                         {/* Close Button */}
                         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem' }}>
-                            <h3 style={{
+                            <span style={{
                                 fontFamily: "'Playfair Display', serif",
                                 fontSize: '1.25rem',
                                 fontWeight: 700,
                                 color: 'var(--color-white)'
                             }}>
                                 Menu
-                            </h3>
+                            </span>
                             <button
                                 onClick={() => setIsMobileMenuOpen(false)}
                                 style={{
@@ -423,7 +430,7 @@ const Navbar = () => {
 
                         {/* Navigation Items */}
                         <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
-                            {!isAuthPage && (isLoggedIn ? (
+                            {!isAuthPage && (
                                 <>
                                     <Link
                                         to="/"
@@ -442,14 +449,6 @@ const Navbar = () => {
                                             textDecoration: 'none',
                                             transition: 'color 0.2s, transform 0.2s'
                                         }}
-                                        onMouseEnter={(e) => {
-                                            e.target.style.color = 'var(--color-secondary)';
-                                            e.target.style.transform = 'translateX(5px)';
-                                        }}
-                                        onMouseLeave={(e) => {
-                                            e.target.style.color = 'var(--color-white)';
-                                            e.target.style.transform = 'translateX(0)';
-                                        }}
                                     >
                                         Home
                                     </Link>
@@ -464,14 +463,6 @@ const Navbar = () => {
                                             borderBottom: '1px solid rgba(255, 255, 255, 0.2)',
                                             textDecoration: 'none',
                                             transition: 'color 0.2s, transform 0.2s'
-                                        }}
-                                        onMouseEnter={(e) => {
-                                            e.target.style.color = 'var(--color-secondary)';
-                                            e.target.style.transform = 'translateX(5px)';
-                                        }}
-                                        onMouseLeave={(e) => {
-                                            e.target.style.color = 'var(--color-white)';
-                                            e.target.style.transform = 'translateX(0)';
                                         }}
                                     >
                                         Collections
@@ -488,17 +479,13 @@ const Navbar = () => {
                                             textDecoration: 'none',
                                             transition: 'color 0.2s, transform 0.2s'
                                         }}
-                                        onMouseEnter={(e) => {
-                                            e.target.style.color = 'var(--color-secondary)';
-                                            e.target.style.transform = 'translateX(5px)';
-                                        }}
-                                        onMouseLeave={(e) => {
-                                            e.target.style.color = 'var(--color-white)';
-                                            e.target.style.transform = 'translateX(0)';
-                                        }}
                                     >
                                         About
                                     </Link>
+                                </>
+                            )}
+                            {!isAuthPage && (isLoggedIn ? (
+                                <>
                                     {isAdmin && (
                                         <>
                                             <Link

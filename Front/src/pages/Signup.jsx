@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Link, useNavigate } from 'react-router-dom';
 import Navbar from '../components/Navbar';
 import Button from '../components/Button';
+import SEO from '../components/SEO';
 import { sendOTPEmail } from '../config/emailjs';
 
 import API_URL from '../config/api';
@@ -67,10 +68,16 @@ const Signup = () => {
 
     return (
         <>
+            <SEO
+                title="Create Account | Canon Ball Fashions"
+                description="Create a Canon Ball Fashions account to save favorites, track orders, and shop curated apparel."
+                canonicalPath="/signup"
+                robots="noindex, follow"
+            />
             <Navbar />
             <div className="auth-section" style={{
                 minHeight: '100vh',
-                background: 'linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.7)), url("https://images.unsplash.com/photo-1441986300917-64674bd600d8?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80")',
+                background: 'linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.7)), url("https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1600&q=80&fm=webp")',
                 backgroundSize: 'cover',
                 backgroundPosition: 'center',
                 display: 'flex',
@@ -94,7 +101,7 @@ const Signup = () => {
                     }}
                 >
                     <div style={{ textAlign: 'center', marginBottom: '2.5rem' }}>
-                        <h2 className="auth-title" style={{ fontSize: '2rem', marginBottom: '0.5rem', color: 'var(--color-primary)' }}>Create Account</h2>
+                        <h1 className="auth-title" style={{ fontSize: '2rem', marginBottom: '0.5rem', color: 'var(--color-primary)' }}>Create Account</h1>
                         <p className="auth-subtitle" style={{ color: 'var(--color-text-light)', fontSize: '1rem' }}>Enter your details to get started.</p>
                     </div>
 
